@@ -1,10 +1,9 @@
-name: Deploy static portfolio to GitHub Pages
+name: Deploy Portfolio to GitHub Pages
 
 on:
   push:
-    branches:
-      - main         # or 'master' if you use that
-  workflow_dispatch: # allow manual runs
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,7 +12,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -21,17 +20,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      # If your index.html is in the root, keep path: '.'
-      # If it's inside a folder (like 'portfolio/'), change this path.
-      - name: Upload static files
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: '.'
 
       - name: Deploy to GitHub Pages
         id: deployment
